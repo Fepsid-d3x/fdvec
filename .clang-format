@@ -1,0 +1,95 @@
+
+BasedOnStyle: LLVM
+Language: Cpp
+
+# Indentation
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+ConstructorInitializerIndentWidth: 4
+
+# Braces
+BreakBeforeBraces: Allman
+BraceWrapping:
+  AfterCaseLabel: true
+  AfterClass: true
+  AfterControlStatement: Always
+  AfterEnum: true
+  AfterFunction: true
+  AfterNamespace: true
+  AfterStruct: true
+  AfterUnion: true
+  BeforeElse: true
+  BeforeCatch: true
+  SplitEmptyFunction: false
+  SplitEmptyRecord: false
+  SplitEmptyNamespace: false
+
+# Spaces
+SpaceBeforeParens: ControlStatements
+SpaceBeforeAssignmentOperators: true
+SpaceAfterCStyleCast: false
+SpacesInParens: Never
+PointerAlignment: Right
+DerivePointerAlignment: false
+SpaceBeforeCpp11BracedList: false
+
+# Line breaking
+ColumnLimit: 100
+BreakBeforeBinaryOperators: None
+BreakBeforeTernaryOperators: true
+BreakFunctionDeclarationParameters: false
+BreakFunctionDefinitionParameters: false
+BreakStringLiterals: true
+
+# Short statements
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLoopsOnASingleLine: false
+AllowShortBlocksOnASingleLine: Never
+AllowShortFunctionsOnASingleLine:
+  Empty: false
+  Inline: false
+  Other: false
+
+# Function arguments and parameters
+PackArguments:
+  BinPack: OnePerLine
+  BreakAfter: 0
+
+PackParameters:
+  BinPack: OnePerLine
+  BreakAfter: 0
+
+# Empty lines
+SeparateDefinitionBlocks: Always
+MaxEmptyLinesToKeep: 1
+KeepEmptyLines:
+  AtEndOfFile: false
+  AtStartOfBlock: true
+  AtStartOfFile: true
+
+# Comments
+AlignTrailingComments:
+  Kind: Always
+  OverEmptyLines: 0
+
+# Includes
+SortIncludes:
+  Enabled: false
+  IgnoreCase: false
+  IgnoreExtension: false
+
+# Alignment
+AlignAfterOpenBracket: true
+AlignOperands: Align
+AlignConsecutiveAssignments:
+  Enabled: false
+AlignConsecutiveDeclarations:
+  Enabled: false
+
+# Other
+Standard: c++17
+FixNamespaceComments: false
+ReflowComments: Always
+InsertBraces: false
