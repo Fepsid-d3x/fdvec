@@ -1,6 +1,6 @@
 # FDVEC
 
-header-only dynamic array for C99 and C++ [Русский](README.ru.md)
+header-only dynamic array for C99 and C++ [Русский](README_RU.md)
 
 ```c
 #include "fdvec.h"
