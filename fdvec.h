@@ -15,6 +15,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <stdbool.h>
 
 #ifndef FDVEC_PANIC
 #define FDVEC_PANIC(msg) (fprintf(stderr, "[fdvec]: %s\n", (msg)), abort())
@@ -35,12 +36,48 @@
 
 #define FDVEC_UNPACK_(v) (void *)&(v)->data, &(v)->length, &(v)->capacity, sizeof(*(v)->data)
 
+/////////////// TYPES /////////////////
+// generic //
 typedef FDVEC_T(void *) fdvec_void_t;
+
+// strings //
 typedef FDVEC_T(char *) fdvec_str_t;
-typedef FDVEC_T(int) fdvec_int_t;
 typedef FDVEC_T(char) fdvec_char_t;
+
+// standard integers //
+typedef FDVEC_T(short) fdvec_short_t;
+typedef FDVEC_T(int) fdvec_int_t;
+typedef FDVEC_T(long) fdvec_long_t;
+typedef FDVEC_T(unsigned char) fdvec_uchar_t;
+typedef FDVEC_T(unsigned short) fdvec_ushort_t;
+typedef FDVEC_T(unsigned int) fdvec_uint_t;
+typedef FDVEC_T(unsigned long) fdvec_ulong_t;
+
+// fixed-width integers //
+typedef FDVEC_T(int8_t) fdvec_int8_t;
+typedef FDVEC_T(int16_t) fdvec_int16_t;
+typedef FDVEC_T(int32_t) fdvec_int32_t;
+typedef FDVEC_T(int64_t) fdvec_int64_t;
+
+typedef FDVEC_T(uint8_t) fdvec_uint8_t;
+typedef FDVEC_T(uint16_t) fdvec_uint16_t;
+typedef FDVEC_T(uint32_t) fdvec_uint32_t;
+typedef FDVEC_T(uint64_t) fdvec_uint64_t;
+
+// float point //
 typedef FDVEC_T(float) fdvec_float_t;
 typedef FDVEC_T(double) fdvec_double_t;
+typedef FDVEC_T(long double) fdvec_ldouble_t;
+
+// size and pointers //
+typedef FDVEC_T(size_t) fdvec_size_t;
+typedef FDVEC_T(ptrdiff_t) fdvec_ptrdiff_t;
+typedef FDVEC_T(intptr_t) fdvec_intptr_t;
+typedef FDVEC_T(uintptr_t) fdvec_uintptr_t;
+
+// bool //
+typedef FDVEC_T(bool) fdvec_bool_t;
+///////////////////////////////////////
 
 FDVEC_FN_ unsigned char *fdvec_load_(const void *data)
 {
